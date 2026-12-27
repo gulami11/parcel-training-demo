@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parcel Delivery — Security Training Simulation</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eef2f6;color:#17202a;font:16px Arial,sans-serif}
+main{max-width:520px;margin:32px auto;padding:22px}
+.notice{background:#fff0c2;border:1px solid #e7c96b;padding:13px;border-radius:9px;font-weight:700}
+.card{background:white;padding:24px;border-radius:14px;box-shadow:0 5px 22px #17202a15;margin-top:16px}
+.brand{font-size:13px;letter-spacing:1.5px;color:#52616b;font-weight:bold}
+h1{font-size:24px;margin:12px 0}
+input{width:100%;padding:13px;margin:7px 0 15px;border:1px solid #bac4ce;border-radius:7px;font-size:16px}
+button{width:100%;padding:14px;background:#2457c5;color:white;border:0;border-radius:8px;font-size:16px;font-weight:bold}
+small{color:#5d6872;line-height:1.5}
+#result{margin-top:18px;padding:14px;border-radius:8px;background:#eaf5ec;display:none}
+</style>
+</head>
+<body>
+<main>
+<div class="notice">TRAINING SIMULATION — FICTIONAL SITE. NOT A REAL DELIVERY COMPANY.</div>
+<section class="card">
+<div class="brand">MAPLE PARCEL · TRAINING DEMO</div>
+<h1>Your parcel has a delivery update</h1>
+<p>Fictional tracking number: <b>MP-2048-TRAIN</b></p>
+<p>To practise spotting suspicious requests, enter made-up details below.</p>
+<form id="demo">
+<label for="nickname">Practice name</label>
+<input id="nickname" placeholder="e.g. Alex Example" autocomplete="off" required>
+<label for="code">Fictional tracking code</label>
+<input id="code" placeholder="e.g. DEMO-12345" autocomplete="off" required>
+<button type="submit">Submit practice details</button>
+</form>
+<div id="result" role="status"></div>
+<small>Do not enter your real name, phone number, address, email, passwords, verification codes, or payment details. This page runs locally in your browser and does not transmit or save the form entries.</small>
+</section>
+</main>
+<script>
+document.getElementById('demo').addEventListener('submit',function(e){
+ e.preventDefault();
+ const name=document.getElementById('nickname').value;
+ const code=document.getElementById('code').value;
+ const result=document.getElementById('result');
+ result.style.display='block';
+ result.textContent='Simulation complete, '+name+'. Your practice tracking code ('+code+') was handled only in this browser tab. Nothing was sent or saved. Lesson: unexpected delivery links should never ask for account passwords or verification codes.';
+});
+</script>
+</body>
+</html>
